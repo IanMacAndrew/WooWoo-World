@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+    /* Warm off-white background with olive + gold primary palette */
+    --background: 45 50% 97%;
+    --foreground: 270 88% 11%;
+
+    --card: 45 40% 99%;
+    --card-foreground: 270 88% 11%;
+
+    --popover: 45 40% 99%;
+    --popover-foreground: 270 88% 11%;
+
+    --primary: 60 100% 25%;
+    --primary-foreground: 45 50% 97%;
+
+    --secondary: 40 50% 92%;
+    --secondary-foreground: 270 88% 11%;
+
+    --muted: 40 30% 90%;
+    --muted-foreground: 18 39% 33%;
+
+    --accent: 40 65% 47%;
+    --accent-foreground: 45 50% 97%;
+
+    --destructive: 0 74% 45%;
+    --destructive-foreground: 45 50% 97%;
+
+    --border: 40 30% 85%;
+    --input: 40 30% 85%;
+    --ring: 60 100% 25%;
+
+    --radius: 0.5rem;
+
+    --turquoise: 215 22% 45%;
+    --yellow: 40 65% 47%;
+    --green: 76 100% 40%;
+    --purple: 270 88% 11%;
+    --sapphire: 217 85% 39%;
+    --brown: 18 39% 33%;
+    --olive: 60 100% 25%;
+    --gold: 40 65% 47%;
+    --gold-deep: 38 75% 38%;
+
+    --sidebar-background: 45 50% 97%;
+    --sidebar-foreground: 270 88% 11%;
+    --sidebar-primary: 60 100% 25%;
+    --sidebar-primary-foreground: 45 50% 97%;
+    --sidebar-accent: 40 50% 92%;
+    --sidebar-accent-foreground: 270 88% 11%;
+    --sidebar-border: 40 30% 85%;
+    --sidebar-ring: 60 100% 25%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Sora', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+    line-height: 1.6;
+    max-width: 65ch;
+  }
+}
+
+@layer utilities {
+  .neon-sign {
+    color: hsl(var(--olive));
+    font-weight: 700;
+    text-shadow:
+      0 0 4px hsl(var(--gold) / 0.55),
+      0 0 10px hsl(var(--gold) / 0.4),
+      0 0 18px hsl(var(--gold) / 0.25);
+    animation: neon-pulse 2.4s ease-in-out infinite;
+  }
+
+  .neon-sign-sapphire {
+    color: hsl(var(--sapphire));
+    font-weight: 700;
+    text-shadow:
+      0 0 4px hsl(var(--sapphire) / 0.55),
+      0 0 10px hsl(var(--sapphire) / 0.4),
+      0 0 18px hsl(var(--sapphire) / 0.25);
+    animation: neon-pulse 2.4s ease-in-out infinite;
+  }
+
+  .sacred-geometry-bg {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg fill='none' stroke-width='0.5'%3E%3Ccircle cx='140' cy='140' r='112' stroke='%23808000' opacity='0.055'/%3E%3Ccircle cx='140' cy='140' r='84' stroke='%23c79529' opacity='0.06'/%3E%3Ccircle cx='140' cy='140' r='56' stroke='%230F52BA' opacity='0.04'/%3E%3Ccircle cx='140' cy='140' r='28' stroke='%23764A34' opacity='0.045'/%3E%3Cpolygon points='140,32 244,196 36,196' stroke='%23c79529' opacity='0.05'/%3E%3Cpolygon points='140,248 36,84 244,84' stroke='%23596A8B' opacity='0.045'/%3E%3Cpath d='M140 32 L140 248 M32 140 L248 140' stroke='%23808000' opacity='0.03'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.82;
+    filter: brightness(1.15);
+  }
+}

@@ -1,0 +1,11 @@
+project_id = "dbpthpsxrlcnlrbzenda"
+
+[functions]
+  [functions.auth-email-hook]
+    verify_jwt = false
+  [functions.process-email-queue]
+    verify_jwt = false
+  [functions.email-status-webhook]
+    verify_jwt = false
+  [functions.submit-enquiry]
+    verify_jwt = false

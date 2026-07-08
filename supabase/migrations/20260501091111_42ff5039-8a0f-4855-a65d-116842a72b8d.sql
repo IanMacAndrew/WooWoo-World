@@ -1,0 +1,1 @@
+GRANT EXECUTE ON FUNCTION public.has_role(public.app_role) TO authenticated, anon;
