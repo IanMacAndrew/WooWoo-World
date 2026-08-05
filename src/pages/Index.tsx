@@ -27,6 +27,7 @@ const portals = [
     active: true,
     accentColor: "yellow" as const,
     badge: "",
+    featured: true,
   },
   {
     title: "WooWoo PBS",
