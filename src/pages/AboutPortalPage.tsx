@@ -16,15 +16,17 @@ const portalData: Record<string, { title: string; description: string; active: b
     href: "https://ancientwisdom.asia",
   },
   "woowoo-wealth": {
-    title: "WooWoo Wealth",
-    description: "A confidential meeting place for Business / Project Owners & Investors.\n\nWooWoo Wealth connects visionary business / project owners with aligned investors in a trusted, confidential environment. Stay tuned for our launch.",
-    active: false,
-    badge: "Coming Q3 2026",
+    title: "Enterprise Wide Performance",
+    description: "OUR 20 to 45 years Industry experts and big four consultants deliver hardcore competitive advantage, optimised by AI enablers, empowering non-technical workforces.",
+    active: true,
+    href: "https://book.woowoo.world",
+    badge: "",
   },
   "woowoo-services": {
-    title: "WooWoo Services",
+    title: "WooWoo PBS",
     description: "We use exceptional, experienced business professionals with 20 to 45 years of experience in their individual fields to deliver tailored solutions for your business's transformation.\n\nWith deep expertise including driving revenue growth, building high-impact marketing strategies, and corporate HR — and specialising in navigating complex Asian and regional markets — our team has the capability to deliver unparalleled business results.\n\nWe maintain strong C-level relationships and executive networks across a wide range of industries, including financial services, consulting, IT, and Telco, as well as other key sectors.\n\nThis extensive network, combined with our proven track record in corporate sales, our executive leaders' strategic partnerships, and market expansion, enables us to open doors, accelerate deal cycles, and create breakthrough, outstanding results for our clients and partners throughout Asia-Pacific.",
-    active: false,
+    active: true,
+    href: "https://woowooworld.co",
     badge: "",
   },
 };

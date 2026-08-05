@@ -14,7 +14,7 @@ export type PortalBadgeConfig = {
 
 export const portalBadges: Record<string, PortalBadgeConfig> = {
   "woowoo-wealth": {
-    show: true,
+    show: false,
     label: "Coming Q3 2026",
   },
   "woowoo-living": {

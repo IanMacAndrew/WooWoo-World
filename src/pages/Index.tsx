@@ -9,7 +9,6 @@ import FloatingSacredGeometry from "@/components/FloatingSacredGeometry";
 import SacredDivider from "@/components/SacredDivider";
 import ScrollReveal from "@/components/ScrollReveal";
 import heroImage from "@/assets/hero-sacred-geometry.jpg";
-import { getPortalBadge } from "@/config/portalBadges";
 
 const portals = [
   {
@@ -21,18 +20,20 @@ const portals = [
     accentColor: "turquoise" as const,
   },
   {
-    title: "WooWoo Wealth",
-    description: "A confidential meeting place for Creative Start-Up Owners, to find funds for your dream business start-up. Linking anonymous investors with appetite to fuel your fire.",
+    title: "Enterprise Wide Performance",
+    description: "OUR 20 to 45 years Industry experts and big four consultants deliver hardcore competitive advantage, optimised by AI enablers, empowering non-technical workforces.",
     aboutHref: "/about/woowoo-wealth",
-    active: false,
+    actionHref: "https://book.woowoo.world",
+    active: true,
     accentColor: "yellow" as const,
-    badge: getPortalBadge("woowoo-wealth"),
+    badge: "",
   },
   {
-    title: "WooWoo Services",
+    title: "WooWoo PBS",
     description: "We use exceptional, experienced business professionals with 20 to 45 years of experience in their individual fields to deliver tailored solutions for your business's transformation.",
     aboutHref: "/about/woowoo-services",
-    active: false,
+    actionHref: "https://woowooworld.co",
+    active: true,
     accentColor: "green" as const,
     badge: "",
   },
