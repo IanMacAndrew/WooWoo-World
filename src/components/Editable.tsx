@@ -55,15 +55,23 @@ export function EditModeProvider({ children }: { children: ReactNode }) {
   const saveOverride = (key: string, value: string) => {
     setOverrides((prev) => ({ ...prev, [key]: value }));
     setSaving(true);
-    fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/save-content`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ site: SITE, key, value, password }),
-    })
+    const attempt = () =>
+      fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/save-content`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ site: SITE, key, value, password }),
+      });
+
+    attempt()
       .then((res) => {
-        if (!res.ok) {
-          window.alert("Save failed — check the edit password and try again.");
-        }
+        if (res.ok) return;
+        // One silent retry before surfacing an error — smooths over rare transient hiccups
+        // rather than alarming the user when a save actually goes through.
+        return attempt().then((res2) => {
+          if (!res2.ok) {
+            window.alert("Save failed — check the edit password and try again.");
+          }
+        });
       })
       .catch(() => window.alert("Save failed — check your connection and try again."))
       .finally(() => setSaving(false));
