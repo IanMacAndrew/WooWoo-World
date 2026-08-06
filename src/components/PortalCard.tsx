@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { Editable } from "@/components/Editable";
 
 interface PortalCardProps {
+  id: string;
   title: string;
   description: string;
   aboutHref: string;
@@ -45,7 +47,7 @@ const SealMark = () => (
   </div>
 );
 
-const PortalCard = ({ title, description, aboutHref, actionHref, active, accentColor, badge, featured }: PortalCardProps) => {
+const PortalCard = ({ id, title, description, aboutHref, actionHref, active, accentColor, badge, featured }: PortalCardProps) => {
   const badgeText = badge !== undefined ? badge : (!active ? "Coming Soon" : undefined);
 
   if (featured) {
@@ -60,10 +62,20 @@ const PortalCard = ({ title, description, aboutHref, actionHref, active, accentC
           <span className="neon-sign relative z-10 text-[11px] sm:text-xs tracking-[0.2em] uppercase font-bold">
             By Invitation
           </span>
-          <h3 className="relative z-10 text-xl sm:text-2xl font-bold text-[hsl(45_50%_97%)] pr-16 sm:pr-20">
+          <Editable
+            id={`${id}.title`}
+            as="h3"
+            className="relative z-10 text-xl sm:text-2xl font-bold text-[hsl(45_50%_97%)] pr-16 sm:pr-20"
+          >
             {title}
-          </h3>
-          <p className="relative z-10 text-[hsl(45_30%_88%/0.85)] text-sm flex-1">{description}</p>
+          </Editable>
+          <Editable
+            id={`${id}.description`}
+            as="p"
+            className="relative z-10 text-[hsl(45_30%_88%/0.85)] text-sm flex-1"
+          >
+            {description}
+          </Editable>
           <div className="relative z-10 flex flex-wrap gap-3 mt-2">
             <Button
               variant="outline"
@@ -103,8 +115,16 @@ const PortalCard = ({ title, description, aboutHref, actionHref, active, accentC
           <span className="neon-sign text-xs sm:text-sm font-semibold whitespace-nowrap">{badgeText}</span>
         </div>
       )}
-      <h3 className="text-lg sm:text-xl font-semibold text-foreground pr-24 sm:pr-28">{title}</h3>
-      <p className="text-muted-foreground text-sm flex-1">{description}</p>
+      <Editable
+        id={`${id}.title`}
+        as="h3"
+        className="text-lg sm:text-xl font-semibold text-foreground pr-24 sm:pr-28"
+      >
+        {title}
+      </Editable>
+      <Editable id={`${id}.description`} as="p" className="text-muted-foreground text-sm flex-1">
+        {description}
+      </Editable>
       <div className="flex flex-wrap gap-3 mt-2">
         <Button variant="portalOutline" asChild>
           <Link to={aboutHref}>About</Link>

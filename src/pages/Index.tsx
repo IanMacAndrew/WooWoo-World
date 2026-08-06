@@ -12,6 +12,7 @@ import heroImage from "@/assets/hero-sacred-geometry.jpg";
 
 const portals = [
   {
+    id: "portal.ancient-wisdom",
     title: "Ancient Wisdom & HiTech Healing",
     description: "A confidential meeting place for Business / Project Owners, to find funds for their dream business start-up. Linking anonymous investors with appetite for your type of business.",
     aboutHref: "/about/ancient-wisdom",
@@ -20,6 +21,7 @@ const portals = [
     accentColor: "turquoise" as const,
   },
   {
+    id: "portal.enterprise-wide-performance",
     title: "Enterprise Wide Performance",
     description: "OUR 20 to 45 years Industry experts and big four consultants deliver hardcore competitive advantage, optimised by AI enablers, empowering non-technical workforces.",
     aboutHref: "/about/woowoo-wealth",
@@ -30,6 +32,7 @@ const portals = [
     featured: true,
   },
   {
+    id: "portal.woowoo-pbs",
     title: "WooWoo PBS",
     description: "We use exceptional, experienced business professionals with 20 to 45 years of experience in their individual fields to deliver tailored solutions for your business's transformation.",
     aboutHref: "/about/woowoo-services",

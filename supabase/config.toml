@@ -9,3 +9,5 @@ project_id = "dbpthpsxrlcnlrbzenda"
     verify_jwt = false
   [functions.submit-enquiry]
     verify_jwt = false
+  [functions.save-content]
+    verify_jwt = false
