@@ -11,7 +11,6 @@ import InvestorsPage from "./pages/InvestorsPage.tsx";
 import AboutPortalPage from "./pages/AboutPortalPage.tsx";
 import AboutWooWooPage from "./pages/AboutWooWooPage.tsx";
 import AboutServicePage from "./pages/AboutServicePage.tsx";
-import { EditModeProvider } from "./components/Editable.tsx";
 
 const queryClient = new QueryClient();
 
@@ -21,7 +20,6 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <EditModeProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
@@ -36,7 +34,6 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
-      </EditModeProvider>
     </TooltipProvider>
     </HelmetProvider>
   </QueryClientProvider>
