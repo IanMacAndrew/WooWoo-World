@@ -24,7 +24,11 @@ const EditModeContext = createContext<EditModeContextValue | null>(null);
 export function EditModeProvider({ children }: { children: ReactNode }) {
   const [editMode, setEditMode] = useState(false);
   const [overrides, setOverrides] = useState<Record<string, string>>({});
-  const [password, setPassword] = useState<string | null>(null);
+  // A ref rather than state: saveOverride can be called immediately after
+  // toggleEditMode sets the password, and React state updates aren't
+  // synchronous — a ref avoids reading a stale (null) password from an
+  // earlier render's closure.
+  const passwordRef = useRef<string | null>(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -47,20 +51,37 @@ export function EditModeProvider({ children }: { children: ReactNode }) {
     if (!editMode) {
       const pw = window.prompt("Edit password:");
       if (!pw) return;
-      setPassword(pw);
+      passwordRef.current = pw;
     }
     setEditMode((v) => !v);
   };
 
   const saveOverride = (key: string, value: string) => {
+    const previousValue = overrides[key];
     setOverrides((prev) => ({ ...prev, [key]: value }));
     setSaving(true);
     const attempt = () =>
       fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/save-content`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ site: SITE, key, value, password }),
+        headers: {
+          "Content-Type": "application/json",
+          // Supabase's gateway can reject function calls that omit this,
+          // even for verify_jwt:false functions — without it, the request
+          // never reaches the function at all (and so never shows up in
+          // its logs either), which looks identical to a silent failure.
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+        },
+        body: JSON.stringify({ site: SITE, key, value, password: passwordRef.current }),
       });
+
+    const revert = () => {
+      setOverrides((prev) => {
+        const next = { ...prev };
+        if (previousValue === undefined) delete next[key];
+        else next[key] = previousValue;
+        return next;
+      });
+    };
 
     attempt()
       .then((res) => {
@@ -69,11 +90,15 @@ export function EditModeProvider({ children }: { children: ReactNode }) {
         // rather than alarming the user when a save actually goes through.
         return attempt().then((res2) => {
           if (!res2.ok) {
+            revert();
             window.alert("Save failed — check the edit password and try again.");
           }
         });
       })
-      .catch(() => window.alert("Save failed — check your connection and try again."))
+      .catch(() => {
+        revert();
+        window.alert("Save failed — check your connection and try again.");
+      })
       .finally(() => setSaving(false));
   };
 
