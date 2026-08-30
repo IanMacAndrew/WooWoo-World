@@ -11,6 +11,8 @@ import InvestorsPage from "./pages/InvestorsPage.tsx";
 import AboutPortalPage from "./pages/AboutPortalPage.tsx";
 import AboutWooWooPage from "./pages/AboutWooWooPage.tsx";
 import AboutServicePage from "./pages/AboutServicePage.tsx";
+import { PrivacyPolicy } from "./pages/PrivacyPolicy";
+import { TermsOfService } from "./pages/TermsOfService";
 
 const queryClient = new QueryClient();
 
@@ -29,6 +31,8 @@ const App = () => (
           <Route path="/investors" element={<InvestorsPage />} />
           <Route path="/about/:portal" element={<AboutPortalPage />} />
           <Route path="/services/:service" element={<AboutServicePage />} />
+          <Route path="/legal/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/legal/terms-of-service" element={<TermsOfService />} />
           {/* /admin and any sub-path returns 404 — admin features were removed */}
           <Route path="/admin/*" element={<NotFound />} />
           <Route path="*" element={<NotFound />} />
