@@ -14,7 +14,7 @@ const portals = [
   {
     id: "portal.ancient-wisdom",
     title: "Ancient Wisdom & HiTech Healing",
-    description: "A confidential meeting place for Business / Project Owners, to find funds for their dream business start-up. Linking anonymous investors with appetite for your type of business.",
+    description: "Non-Invasive Community-Based Happiness Hub combining Ancient Wisdom, Modern HiTech Equipment and in an unconditional loving environment where miracles are created.",
     aboutHref: "/about/ancient-wisdom",
     actionHref: "https://ancientwisdom.asia",
     active: true,
