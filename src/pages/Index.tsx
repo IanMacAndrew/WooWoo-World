@@ -14,7 +14,7 @@ const portals = [
   {
     id: "portal.ancient-wisdom",
     title: "Ancient Wisdom & HiTech Healing",
-    description: "Non-Invasive Community-Based Happiness Hub combining Ancient Wisdom, Modern HiTech Equipment and an unconditional loving environment where miracles are created.",
+    description: "Non-Invasive Community-Based Happiness Hub combining Ancient Wisdom, Modern HiTech Equipment and an unconditional loving environment where advanced techniques, teaching and services combine to create miracles & wellbeing.",
     aboutHref: "/about/ancient-wisdom",
     actionHref: "https://ancientwisdom.asia",
     active: true,
