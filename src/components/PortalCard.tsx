@@ -67,7 +67,7 @@ const PortalCard = ({ id, title, description, aboutHref, actionHref, active, acc
           <div className="pointer-events-none absolute -top-12 -right-8 w-48 h-48 rounded-full bg-[radial-gradient(circle,hsl(var(--gold)/0.35),transparent_70%)] blur-2xl" />
           <SealMark />
           <span className="neon-sign relative z-10 text-[11px] sm:text-xs tracking-[0.2em] uppercase font-bold">
-            By Invitation
+            Special Offer
           </span>
           <h3 className="relative z-10 text-xl sm:text-2xl font-bold text-[hsl(45_50%_97%)] pr-16 sm:pr-20">{title}</h3>
           <p className="relative z-10 text-[hsl(45_30%_88%/0.85)] text-sm flex-1">{description}</p>
