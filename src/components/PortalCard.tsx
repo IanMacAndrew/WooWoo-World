@@ -95,6 +95,17 @@ const PortalCard = ({ id, title, description, aboutHref, actionHref, active, acc
               </Button>
             )}
           </div>
+          {actionHref?.includes("eesystem.com") && (
+            <p className="relative z-10 text-xs text-[hsl(45_30%_88%/0.75)]">
+              Questions?{" "}
+              <a
+                href="mailto:sales@woowoo.world?subject=WooWoo%20Machine%20enquiry"
+                className="underline hover:text-[hsl(var(--gold))] transition-colors"
+              >
+                sales@woowoo.world
+              </a>
+            </p>
+          )}
         </div>
       </motion.div>
     );
