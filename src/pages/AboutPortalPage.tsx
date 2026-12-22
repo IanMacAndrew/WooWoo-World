@@ -16,10 +16,10 @@ const portalData: Record<string, { title: string; description: string; active: b
     href: "https://ancientwisdom.asia",
   },
   "woowoo-wealth": {
-    title: "Enterprise Wide Performance",
-    description: "OUR 20 to 45 years Industry experts and big four consultants deliver hardcore competitive advantage, optimised by AI enablers, empowering non-technical workforces.",
+    title: "Buy A WooWoo Machine",
+    description: "Join the Bio-Scalar Energy, Phase-Conjugated, Photonic Light Energetic Therapeutic revolution. Check out the testimonials to see some of the revolutionary results",
     active: true,
-    href: "https://book.woowoo.world",
+    href: "https://www.eesystem.com/eesystem-checkout?am_id=ianmacandrew3938",
     badge: "",
   },
   "woowoo-services": {

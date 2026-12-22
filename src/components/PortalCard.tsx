@@ -46,6 +46,14 @@ const SealMark = () => (
   </div>
 );
 
+// About can point at an on-site page or, when it starts with http, an external link.
+const AboutLink = ({ href, children }: { href: string; children: React.ReactNode }) =>
+  /^https?:\/\//.test(href) ? (
+    <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+  ) : (
+    <Link to={href}>{children}</Link>
+  );
+
 const PortalCard = ({ id, title, description, aboutHref, actionHref, active, accentColor, badge, featured }: PortalCardProps) => {
   const badgeText = badge !== undefined ? badge : (!active ? "Coming Soon" : undefined);
 
@@ -69,7 +77,7 @@ const PortalCard = ({ id, title, description, aboutHref, actionHref, active, acc
               asChild
               className="border-[hsl(var(--gold)/0.45)] bg-transparent text-[hsl(45_40%_94%)] hover:bg-[hsl(var(--gold)/0.12)] hover:border-[hsl(var(--gold)/0.7)] hover:-translate-y-0.5 focus-visible:ring-offset-[hsl(var(--purple))]"
             >
-              <Link to={aboutHref}>About</Link>
+              <AboutLink href={aboutHref}>About</AboutLink>
             </Button>
             {active ? (
               <Button
@@ -106,7 +114,7 @@ const PortalCard = ({ id, title, description, aboutHref, actionHref, active, acc
       <p className="text-muted-foreground text-sm flex-1">{description}</p>
       <div className="flex flex-wrap gap-3 mt-2">
         <Button variant="portalOutline" asChild>
-          <Link to={aboutHref}>About</Link>
+          <AboutLink href={aboutHref}>About</AboutLink>
         </Button>
         {active ? (
           <Button variant="portal" asChild>
