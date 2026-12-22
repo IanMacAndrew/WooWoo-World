@@ -46,6 +46,14 @@ const SealMark = () => (
   </div>
 );
 
+// About can point at an on-site page or, when it starts with http, an external link.
+const AboutLink = ({ href, children }: { href: string; children: React.ReactNode }) =>
+  /^https?:\/\//.test(href) ? (
+    <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+  ) : (
+    <Link to={href}>{children}</Link>
+  );
+
 const PortalCard = ({ id, title, description, aboutHref, actionHref, active, accentColor, badge, featured }: PortalCardProps) => {
   const badgeText = badge !== undefined ? badge : (!active ? "Coming Soon" : undefined);
 
@@ -59,7 +67,7 @@ const PortalCard = ({ id, title, description, aboutHref, actionHref, active, acc
           <div className="pointer-events-none absolute -top-12 -right-8 w-48 h-48 rounded-full bg-[radial-gradient(circle,hsl(var(--gold)/0.35),transparent_70%)] blur-2xl" />
           <SealMark />
           <span className="neon-sign relative z-10 text-[11px] sm:text-xs tracking-[0.2em] uppercase font-bold">
-            By Invitation
+            Special Offer
           </span>
           <h3 className="relative z-10 text-xl sm:text-2xl font-bold text-[hsl(45_50%_97%)] pr-16 sm:pr-20">{title}</h3>
           <p className="relative z-10 text-[hsl(45_30%_88%/0.85)] text-sm flex-1">{description}</p>
@@ -69,7 +77,7 @@ const PortalCard = ({ id, title, description, aboutHref, actionHref, active, acc
               asChild
               className="border-[hsl(var(--gold)/0.45)] bg-transparent text-[hsl(45_40%_94%)] hover:bg-[hsl(var(--gold)/0.12)] hover:border-[hsl(var(--gold)/0.7)] hover:-translate-y-0.5 focus-visible:ring-offset-[hsl(var(--purple))]"
             >
-              <Link to={aboutHref}>About</Link>
+              <AboutLink href={aboutHref}>About</AboutLink>
             </Button>
             {active ? (
               <Button
@@ -106,7 +114,7 @@ const PortalCard = ({ id, title, description, aboutHref, actionHref, active, acc
       <p className="text-muted-foreground text-sm flex-1">{description}</p>
       <div className="flex flex-wrap gap-3 mt-2">
         <Button variant="portalOutline" asChild>
-          <Link to={aboutHref}>About</Link>
+          <AboutLink href={aboutHref}>About</AboutLink>
         </Button>
         {active ? (
           <Button variant="portal" asChild>
