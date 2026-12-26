@@ -11,6 +11,7 @@ import InvestorsPage from "./pages/InvestorsPage.tsx";
 import AboutPortalPage from "./pages/AboutPortalPage.tsx";
 import AboutWooWooPage from "./pages/AboutWooWooPage.tsx";
 import AboutServicePage from "./pages/AboutServicePage.tsx";
+import MachineCheckoutPage from "./pages/MachineCheckoutPage.tsx";
 import { PrivacyPolicy } from "./pages/PrivacyPolicy";
 import { TermsOfService } from "./pages/TermsOfService";
 
@@ -29,6 +30,7 @@ const App = () => (
           <Route path="/enquiry/:category" element={<EnquiryPage />} />
           <Route path="/enquiry" element={<Navigate to="/" replace />} />
           <Route path="/investors" element={<InvestorsPage />} />
+          <Route path="/machine-checkout" element={<MachineCheckoutPage />} />
           <Route path="/about/:portal" element={<AboutPortalPage />} />
           <Route path="/services/:service" element={<AboutServicePage />} />
           <Route path="/legal/privacy-policy" element={<PrivacyPolicy />} />
