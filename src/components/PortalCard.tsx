@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { forwardRef, type AnchorHTMLAttributes } from "react";
 
 interface PortalCardProps {
   id: string;
@@ -46,13 +47,17 @@ const SealMark = () => (
   </div>
 );
 
-// About can point at an on-site page or, when it starts with http, an external link.
-const AboutLink = ({ href, children }: { href: string; children: React.ReactNode }) =>
-  /^https?:\/\//.test(href) ? (
-    <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
-  ) : (
-    <Link to={href}>{children}</Link>
-  );
+// A link that stays on the site for paths like "/page" and opens a new tab for full web addresses.
+// It forwards className and ref so Button asChild can style it.
+const PortalLink = forwardRef<HTMLAnchorElement, AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }>(
+  ({ href, children, ...rest }, ref) =>
+    /^https?:\/\//.test(href) ? (
+      <a ref={ref} href={href} target="_blank" rel="noopener noreferrer" {...rest}>{children}</a>
+    ) : (
+      <Link ref={ref} to={href} {...rest}>{children}</Link>
+    ),
+);
+PortalLink.displayName = "PortalLink";
 
 const PortalCard = ({ id, title, description, aboutHref, actionHref, active, accentColor, badge, featured }: PortalCardProps) => {
   const badgeText = badge !== undefined ? badge : (!active ? "Coming Soon" : undefined);
@@ -77,7 +82,7 @@ const PortalCard = ({ id, title, description, aboutHref, actionHref, active, acc
               asChild
               className="border-[hsl(var(--gold)/0.45)] bg-transparent text-[hsl(45_40%_94%)] hover:bg-[hsl(var(--gold)/0.12)] hover:border-[hsl(var(--gold)/0.7)] hover:-translate-y-0.5 focus-visible:ring-offset-[hsl(var(--purple))]"
             >
-              <AboutLink href={aboutHref}>About</AboutLink>
+              <PortalLink href={aboutHref}>About</PortalLink>
             </Button>
             {active ? (
               <Button
@@ -85,9 +90,9 @@ const PortalCard = ({ id, title, description, aboutHref, actionHref, active, acc
                 asChild
                 className="bg-gradient-to-r from-[hsl(var(--gold))] to-[hsl(var(--gold-deep))] text-[hsl(var(--purple))] shadow-[0_8px_20px_-6px_hsl(var(--gold)/0.6)] hover:shadow-[0_12px_28px_-6px_hsl(var(--gold)/0.75)] hover:-translate-y-0.5 hover:brightness-105 focus-visible:ring-offset-[hsl(var(--purple))]"
               >
-                <a href={actionHref} target="_blank" rel="noopener noreferrer">
+                <PortalLink href={actionHref || "#"}>
                   Get cracking
-                </a>
+                </PortalLink>
               </Button>
             ) : (
               <Button variant="disabled" disabled>
@@ -95,7 +100,7 @@ const PortalCard = ({ id, title, description, aboutHref, actionHref, active, acc
               </Button>
             )}
           </div>
-          {actionHref?.includes("eesystem.com") && (
+          {actionHref === "/machine-checkout" && (
             <p className="relative z-10 text-xs text-[hsl(45_30%_88%/0.75)]">
               Questions?{" "}
               <a
@@ -125,13 +130,13 @@ const PortalCard = ({ id, title, description, aboutHref, actionHref, active, acc
       <p className="text-muted-foreground text-sm flex-1">{description}</p>
       <div className="flex flex-wrap gap-3 mt-2">
         <Button variant="portalOutline" asChild>
-          <AboutLink href={aboutHref}>About</AboutLink>
+          <PortalLink href={aboutHref}>About</PortalLink>
         </Button>
         {active ? (
           <Button variant="portal" asChild>
-            <a href={actionHref} target="_blank" rel="noopener noreferrer">
+            <PortalLink href={actionHref || "#"}>
               Get cracking
-            </a>
+            </PortalLink>
           </Button>
         ) : (
           <Button variant="disabled" disabled>

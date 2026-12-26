@@ -19,7 +19,7 @@ const portalData: Record<string, { title: string; description: string; active: b
     title: "Buy A WooWoo Machine",
     description: "Join the Bio-Scalar Energy, Phase-Conjugated, Photonic Light Energetic Therapeutic revolution. Check out the testimonials to see some of the revolutionary results",
     active: true,
-    href: "https://www.eesystem.com/eesystem-checkout?am_id=ianmacandrew3938",
+    href: "/machine-checkout",
     badge: "",
   },
   "woowoo-services": {
